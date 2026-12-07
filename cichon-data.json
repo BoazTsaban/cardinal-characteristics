@@ -1,0 +1,150 @@
+{
+  "nodes": [
+    {
+      "id": "addN",
+      "x": 560,
+      "y": 652,
+      "width": 96
+    },
+    {
+      "id": "covN",
+      "x": 366,
+      "y": 533,
+      "width": 96
+    },
+    {
+      "id": "addM",
+      "x": 754,
+      "y": 533,
+      "width": 96
+    },
+    {
+      "id": "b",
+      "x": 366,
+      "y": 414,
+      "width": 40
+    },
+    {
+      "id": "covM",
+      "x": 754,
+      "y": 414,
+      "width": 96
+    },
+    {
+      "id": "nonM",
+      "x": 237,
+      "y": 295,
+      "width": 96
+    },
+    {
+      "id": "d",
+      "x": 560,
+      "y": 295,
+      "width": 40
+    },
+    {
+      "id": "nonN",
+      "x": 883,
+      "y": 295,
+      "width": 96
+    },
+    {
+      "id": "cofM",
+      "x": 560,
+      "y": 176,
+      "width": 96
+    },
+    {
+      "id": "cofN",
+      "x": 560,
+      "y": 57,
+      "width": 96
+    }
+  ],
+  "edges": [
+    {
+      "from": "addN",
+      "to": "covN",
+      "status": "proved",
+      "path": "M 533.92,636.00 L 392.08,549.00"
+    },
+    {
+      "from": "addN",
+      "to": "addM",
+      "status": "proved",
+      "path": "M 586.08,636.00 L 727.92,549.00"
+    },
+    {
+      "from": "covN",
+      "to": "nonM",
+      "status": "proved",
+      "path": "M 357.33,517.00 L 245.67,311.00"
+    },
+    {
+      "from": "addM",
+      "to": "b",
+      "status": "proved",
+      "path": "M 705.00,517.97 L 387.00,420.44"
+    },
+    {
+      "from": "addM",
+      "to": "covM",
+      "status": "proved",
+      "path": "M 754.00,517.00 L 754.00,430.00"
+    },
+    {
+      "from": "b",
+      "to": "nonM",
+      "status": "proved",
+      "path": "M 348.66,398.00 L 254.34,311.00"
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "status": "proved",
+      "path": "M 387.00,401.12 L 539.00,307.88"
+    },
+    {
+      "from": "covM",
+      "to": "d",
+      "status": "proved",
+      "path": "M 727.92,398.00 L 581.00,307.88"
+    },
+    {
+      "from": "covM",
+      "to": "nonN",
+      "status": "proved",
+      "path": "M 771.34,398.00 L 865.66,311.00"
+    },
+    {
+      "from": "nonM",
+      "to": "cofM",
+      "status": "proved",
+      "path": "M 280.43,279.00 L 516.57,192.00"
+    },
+    {
+      "from": "d",
+      "to": "cofM",
+      "status": "proved",
+      "path": "M 560.00,279.00 L 560.00,192.00"
+    },
+    {
+      "from": "nonN",
+      "to": "cofN",
+      "status": "proved",
+      "path": "M 861.29,279.00 L 581.71,73.00"
+    },
+    {
+      "from": "cofM",
+      "to": "cofN",
+      "status": "proved",
+      "path": "M 560.00,160.00 L 560.00,73.00"
+    }
+  ],
+  "viewBox": [
+    0,
+    0,
+    1120,
+    720
+  ]
+}
