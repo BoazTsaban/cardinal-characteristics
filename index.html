@@ -20,7 +20,11 @@
           <h1>Cardinal Characteristics Explorer</h1>
         </div>
       </div>
-      <button class="quiet sources-button" id="show-sources" type="button">Sources</button>
+      <div class="mast-actions">
+        <button class="quiet" id="share-site" type="button">Share</button>
+        <button class="quiet sources-button" id="show-sources" type="button">Sources</button>
+        <p class="share-status" id="share-status" role="status"></p>
+      </div>
     </div>
   </header>
   <main class="workspace">
@@ -102,6 +106,14 @@
       <form method="dialog"><button type="submit" class="quiet">Close</button></form>
     </div>
     <div id="source-list"></div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head">
+      <h2 id="share-title">Share the explorer</h2>
+      <form method="dialog"><button type="submit" class="quiet">Close</button></form>
+    </div>
+    <label for="share-url">Copy this link</label>
+    <input id="share-url" type="url" readonly autofocus>
   </dialog>
   <noscript>This explorer needs JavaScript to display and compare the cardinal characteristics.</noscript>
 </body>
