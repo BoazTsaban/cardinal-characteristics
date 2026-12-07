@@ -7,6 +7,7 @@
   <meta name="description" content="Explore the layered MinTP diagram and its ZFC inequalities, countermodels, and open questions.">
   <title>Cardinal Characteristics Atlas</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="model.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -67,13 +68,14 @@
           <span class="direction">x → y means x ≤ y</span>
         </div>
       </section>
-      <aside class="inspector" id="inspector" aria-label="Relation inspector" tabindex="-1">
+      <aside class="inspector" id="inspector" aria-label="Atlas inspector" tabindex="-1">
         <div class="inspector-head">
           <h2>Inspector</h2>
           <div class="segments inspector-tabs" id="tabs" role="tablist" aria-label="Inspector mode">
             <button id="tab-detail" type="button" data-tab="detail" role="tab" aria-selected="true" aria-controls="detail">Details</button>
             <button id="tab-compare" type="button" data-tab="compare" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">Compare</button>
             <button id="tab-questions" type="button" data-tab="questions" role="tab" aria-selected="false" aria-controls="questions" tabindex="-1">Questions</button>
+            <button id="tab-models" type="button" data-tab="models" role="tab" aria-selected="false" aria-controls="models" tabindex="-1">Models</button>
           </div>
         </div>
         <section id="detail" class="inspector-body" role="tabpanel" aria-labelledby="tab-detail" tabindex="0" aria-live="polite"></section>
@@ -89,6 +91,7 @@
           <div id="compare-result" aria-live="polite"></div>
         </section>
         <section id="questions" class="inspector-body" role="tabpanel" aria-labelledby="tab-questions" tabindex="0" hidden></section>
+        <section id="models" class="inspector-body" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden></section>
       </aside>
     </div>
   </main>
