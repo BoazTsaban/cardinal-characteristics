@@ -1,3 +1,5 @@
+import { createModelPanel } from "./model-ui.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 const familyLabels = {
   bounds: ["Bounds", "#a3b7c4"],
@@ -69,6 +71,7 @@ let views;
 let masks;
 let graphNodeElements;
 let graphEdgeElements;
+let modelPanel;
 
 function html(tag, value, className) {
   const element = document.createElement(tag);
@@ -226,6 +229,11 @@ function nodeElement(position) {
   const text = svg("text", { "text-anchor": "middle", "dominant-baseline": "central", y: -1 });
   text.textContent = node.symbol;
   group.append(title, svg("rect", { x: -width / 2, y: -height / 2, width, height, rx: 6 }), text);
+  const value = svg("text", {
+    class: "model-node-value", "text-anchor": "middle", "dominant-baseline": "hanging",
+    x: 0, y: height / 2 + 3, "aria-hidden": "true",
+  });
+  group.append(value);
   graphButton(group, () => selectNode(node.id, true));
   return group;
 }
@@ -265,6 +273,7 @@ function renderGraph() {
   document.getElementById("diagram-title").textContent = viewLabels[state.view];
   fitGraph();
   updateGraph();
+  updateModelBadges();
 }
 
 function setGraphItemVisible(element, visible) {
@@ -350,7 +359,21 @@ function setView(view, keepSelection = false) {
   renderDetail();
 }
 
+function updateModelBadges() {
+  if (!graphNodeElements) return;
+  const assigning = state.tab === "models";
+  graph.classList.toggle("model-assignment", assigning);
+  for (const [id, element] of graphNodeElements) {
+    const node = nodes.get(id);
+    const value = assigning ? modelPanel?.nodeValue(id) ?? "" : "";
+    element.querySelector(".model-node-value").textContent = value;
+    element.dataset.modelValue = value;
+    element.setAttribute("aria-label", node.symbol + " · " + node.name + (value ? " · " + value : ""));
+  }
+}
+
 function setTab(tab, focus = false) {
+  const enteringModels = tab === "models" && state.tab !== tab;
   state.tab = tab;
   for (const button of document.querySelectorAll("#tabs [role=tab]")) {
     const selected = button.dataset.tab === tab;
@@ -359,6 +382,11 @@ function setTab(tab, focus = false) {
     document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
     if (selected && focus) button.focus();
   }
+  if (enteringModels) {
+    state.selection = null;
+    updateHighlight();
+  }
+  updateModelBadges();
 }
 
 function showInspector(isGraphAction) {
@@ -388,6 +416,13 @@ function revealNode(id) {
 }
 
 function selectNode(id, fromGraph = false) {
+  if (state.tab === "models" && modelPanel?.activateNode(id)) {
+    state.families.add(nodes.get(id).family);
+    if (!graphNodeElements.has(id)) setView("extended", true);
+    updateGraph();
+    revealNode(id);
+    return;
+  }
   state.selection = { type: "node", id };
   state.families.add(nodes.get(id).family);
   if (!graphNodeElements.has(id)) setView("extended", true);
@@ -674,7 +709,12 @@ function configureControls() {
   tabs.forEach((button, index) => {
     button.addEventListener("click", () => setTab(button.dataset.tab));
     button.addEventListener("keydown", event => {
-      const destinations = { ArrowLeft: (index + 2) % 3, ArrowRight: (index + 1) % 3, Home: 0, End: 2 };
+      const destinations = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
       if (!(event.key in destinations)) return;
       event.preventDefault();
       setTab(tabs[destinations[event.key]].dataset.tab, true);
@@ -759,6 +799,12 @@ async function init() {
   nodes = new Map(extended.nodes.map(node => [node.id, node]));
   relations = extended.relations;
   views = { layered, extended: { viewBox: [0, 0, 1120, 720], ...extended }, cichon };
+  modelPanel = createModelPanel({
+    panel: document.getElementById("models"),
+    nodes: extended.nodes,
+    relations,
+    onChange: updateModelBadges,
+  });
   configureControls();
   renderQuestions();
   setView("layered");
