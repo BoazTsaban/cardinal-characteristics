@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Explore the layered MinTP diagram and its ZFC inequalities, countermodels, and open questions.">
+  <title>Cardinal Characteristics Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inspector">Skip to the inspector</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="identity">
+        <div class="brand-icon" aria-hidden="true">ℵ</div>
+        <div>
+          <h1>Cardinal Characteristics Atlas</h1>
+        </div>
+      </div>
+      <button class="quiet sources-button" id="show-sources" type="button">Sources</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="controls" aria-label="Diagram controls">
+      <div class="control-row">
+        <nav class="segments" id="views" aria-label="Diagram view">
+          <button type="button" data-view="layered" aria-pressed="true">Layered</button>
+          <button type="button" data-view="extended" aria-pressed="false">Extended lattice</button>
+          <button type="button" data-view="cichon" aria-pressed="false">Cichoń</button>
+        </nav>
+        <div class="find" role="search">
+          <span aria-hidden="true" class="search-icon"></span>
+          <input id="node-search" type="search" placeholder="Find a characteristic" autocomplete="off" aria-label="Find a characteristic" aria-controls="search-results">
+          <kbd aria-hidden="true">/</kbd>
+          <div id="search-results" class="search-results" role="group" aria-label="Matching characteristics" hidden></div>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div id="families" class="filters" aria-label="Characteristic families"></div>
+        <button id="reset" type="button" class="quiet">Reset view</button>
+      </div>
+    </section>
+    <div class="work-grid">
+      <section class="diagram" aria-labelledby="diagram-title">
+        <header class="diagram-head">
+          <div>
+            <h2 id="diagram-title">Layered diagram</h2>
+            <p id="diagram-meta" aria-live="polite">Loading the relation audit…</p>
+          </div>
+          <div class="zoom" aria-label="Diagram zoom">
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="zoom-fit" type="button" aria-label="Fit diagram" title="Fit diagram">Fit</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </header>
+        <div class="graph-scroll" id="graph-scroll" tabindex="0" aria-label="Scrollable diagram">
+          <svg id="graph" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive directed graph"></svg>
+          <p id="graph-empty" hidden>No characteristics match the current filters.</p>
+        </div>
+        <div class="legend" id="legend" aria-label="Arrow visibility and legend">
+          <span class="legend-label">Show</span>
+          <button type="button" data-status="proved" aria-pressed="true"><i class="sample"></i>ZFC proved</button>
+          <button type="button" data-status="open" aria-pressed="true"><i class="sample sample-open"></i>Published open</button>
+          <button type="button" data-status="audit" aria-pressed="false"><i class="sample sample-audit"></i>Unresolved in audit</button>
+          <span class="direction">x → y means x ≤ y</span>
+        </div>
+      </section>
+      <aside class="inspector" id="inspector" aria-label="Relation inspector" tabindex="-1">
+        <div class="inspector-head">
+          <h2>Inspector</h2>
+          <div class="segments inspector-tabs" id="tabs" role="tablist" aria-label="Inspector mode">
+            <button id="tab-detail" type="button" data-tab="detail" role="tab" aria-selected="true" aria-controls="detail">Details</button>
+            <button id="tab-compare" type="button" data-tab="compare" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">Compare</button>
+            <button id="tab-questions" type="button" data-tab="questions" role="tab" aria-selected="false" aria-controls="questions" tabindex="-1">Questions</button>
+          </div>
+        </div>
+        <section id="detail" class="inspector-body" role="tabpanel" aria-labelledby="tab-detail" tabindex="0" aria-live="polite"></section>
+        <section id="compare" class="inspector-body" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
+          <form id="compare-form">
+            <label for="from">Left side</label>
+            <select id="from" name="from" required></select>
+            <div class="compare-direction"><span aria-hidden="true">≤</span><button id="swap" class="quiet" type="button">Swap sides</button></div>
+            <label for="to">Right side</label>
+            <select id="to" name="to" required></select>
+            <button class="primary" type="submit">Check inequality</button>
+          </form>
+          <div id="compare-result" aria-live="polite"></div>
+        </section>
+        <section id="questions" class="inspector-body" role="tabpanel" aria-labelledby="tab-questions" tabindex="0" hidden></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">(c) Boaz Tsaban</footer>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-head">
+      <h2 id="source-title">Sources and scope</h2>
+      <form method="dialog"><button type="submit" class="quiet">Close</button></form>
+    </div>
+    <div id="source-list"></div>
+  </dialog>
+  <noscript>This explorer needs JavaScript to display and compare the cardinal characteristics.</noscript>
+</body>
+</html>
