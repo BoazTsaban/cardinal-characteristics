@@ -810,6 +810,38 @@ async function init() {
   setView("layered");
 }
 
+async function shareExplorer() {
+  const url = new URL("index.html", window.location.href).href;
+  const status = document.getElementById("share-status");
+  status.textContent = "";
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = "Link copied.";
+      return;
+    } catch {
+      // The browser can block clipboard access.
+    }
+  }
+
+  const field = document.getElementById("share-url");
+  field.value = url;
+  document.getElementById("share-dialog").showModal();
+  field.select();
+}
+
+document.getElementById("share-site")?.addEventListener("click", shareExplorer);
+
 init().catch(error => {
   document.getElementById("diagram-meta").textContent = "The diagram data could not be loaded.";
   console.error(error);
